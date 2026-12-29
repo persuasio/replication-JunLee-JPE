@@ -4,8 +4,12 @@
 
  rm(list=ls())
 
-## The working directory needs to be set up below ##
- setwd("TO BE ADDED")
+## Setup-only change: optional package root; otherwise use current directory. ##
+ package_args <- commandArgs(trailingOnly = TRUE)
+ if (length(package_args)) setwd(package_args[[1L]])
+ if (!requireNamespace("readxl", quietly = TRUE)) {
+   stop("Install readxl in the selected R library before generating Figure D1.")
+ }
 
  data <- readxl::read_excel("results/figureD1input.xlsx",
                             col_names = FALSE)
@@ -38,4 +42,3 @@ lines(p,apr_OVR, type = "l", lty = "dashed", col = "black")
 legend("topleft", c("marginal", "average"), 
        lty =c("solid", "dashed"), col = c("blue", "black"))
 dev.off()
-

@@ -104,6 +104,6 @@ matrix results = (results_Unity, results_OVR)
 
 frmttable using "$Persuasion/results/tableH1", statmat(results) tex replace sdec(3) ///
 	title("Table H1") ///
-	ctitles("", Not Voting for Unity, Voting for Unity )  ///
+	ctitles("", Not Voting for Unity, Voting for OVR )  ///
 	rtitles("Point estimate of the lower bound" \ "Standard error of the lower bound" \ ///
 	"One-sided 95\% confidence interval" ) 

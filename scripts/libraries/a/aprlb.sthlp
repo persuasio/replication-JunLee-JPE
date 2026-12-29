@@ -171,15 +171,17 @@ GPL-3
 {title:References}
 
 {p 4 4 2}
-Sung Jae Jun and Sokbae Lee (2022), 
-Identifying the Effect of Persuasion, 
-{browse "https://arxiv.org/abs/1812.02276":arXiv:1812.02276 [econ.EM]} 
+Sung Jae Jun and Sokbae Lee (2023),
+Identifying the Effect of Persuasion,
+Journal of Political Economy 131(8), 2032-2058,
+{browse "https://doi.org/10.1086/724114":doi:10.1086/724114}.
+Corrections: {browse "https://github.com/persuasio/corrections-JunLee-JPE"}
 
 
 {title:Version}
 
 {p 4 4 2}
-0.2.1 20 November 2022
+0.2.2 29 December 2026
 
 
 
