@@ -299,7 +299,7 @@ nlcom [multi_num_reg_mean]instr/(1-[multi_num_reg_mean]_cons-[multi_den_reg_mean
 matrix  multi_lower_bound_est = r(b)
 matrix multi_lower_bound_avar = r(V)
 scalar multi_lower_bound_coef = multi_lower_bound_est[1,1]
-scalar   multi_lower_bound_se = sqrt(lower_bound_avar[1,1])
+scalar   multi_lower_bound_se = sqrt(multi_lower_bound_avar[1,1])
 
 
 scalar  multi_lower_bound_end = max(0,multi_lower_bound_coef - cv_cns1_adj*multi_lower_bound_se)

@@ -35,7 +35,14 @@ this package{c 39}s command {cmd:aprlb}.
 {it:varlist} should include {it:depvar} {it:instrvar} {it:covariates} in order. Here, {it:depvar} is binary outcomes ({it:y}), {it:instrvar} is binary instruments ({it:z}), and {it:covariates} ({it:x}) are optional. 
 
 {p 4 4 2}
-When treatment {it:t} is unobserved, the upper bound on the APR is simply 1. 
+When treatment {it:t} is unobserved, one is an APR upper endpoint, except that
+with both outcome probabilities zero the exact APR set is [0,1) under the
+strict positive first stage: one is only its supremum. This data-based command
+retains its existing APR estimate and confidence-interval procedure; it does
+not infer a population boundary from a zero sample estimate or implement
+degenerate-data inference. Use {help calc4persuasio} for qualified summary-input
+results. At zero population effect, LPR is zero whenever well-defined; it is
+not generally interchangeable with APR. This command returns APR objects only.
 
 {p 4 4 2}
 There are two cases: (i) {it:covariates} are absent and (ii) {it:covariates} are present.
@@ -202,15 +209,16 @@ GPL-3
 {title:References}
 
 {p 4 4 2}
-Sung Jae Jun and Sokbae Lee (2022), 
-Identifying the Effect of Persuasion, 
-{browse "https://arxiv.org/abs/1812.02276":arXiv:1812.02276 [econ.EM]} 
+Sung Jae Jun and Sokbae Lee (2023),
+Identifying the Effect of Persuasion,
+Journal of Political Economy 131(8), 2032-2058,
+{browse "https://doi.org/10.1086/724114":doi:10.1086/724114}.
+Corrections: {browse "https://github.com/persuasio/corrections-JunLee-JPE"}
 
 
 {title:Version}
 
 {p 4 4 2}
-0.2.1 20 November 2022
-
+0.2.2 29 December 2026
 
 

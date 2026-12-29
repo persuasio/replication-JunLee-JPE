@@ -118,7 +118,13 @@ scalar local_den = r(mean)
 scalar theta_local = avg_num/local_den
 
 matrix results_`fixed_effect'[3,1] = theta_local
-matrix results_`fixed_effect'[4,1] = 1
+
+*** Corrected (D7): ratio of weighted integrals, not an average of ratios.
+gen theta_local_ub_den = max(thetahat_num, late_weight-yhat0)
+sum theta_local_ub_den if auddiaryScar > 0 [aweight=auddiaryScar]
+scalar local_ub_den = r(mean)
+assert local_ub_den > 0 & local_ub_den < .
+matrix results_`fixed_effect'[4,1] = avg_num/local_ub_den
 
 drop yhat* theta* ehat* ub_* late*
 

@@ -1,140 +1,146 @@
 {smcl}
 
-
 {title:Title}
 
-{phang}{cmd:calc4persuasio} {hline 2} Calculate the effect of persuasion when 
-information on Pr(y=1|z) and optimally Pr(t=1|z) for each z=0,1 is available
-
+{phang}{cmd:calc4persuasio} {hline 2} Calculate persuasion bounds from summary probabilities
 
 {title:Syntax}
 
-{p 8 8 2} {cmd:calc4persuasio} {it:y1} {it:y0} {it:e1} {it:e0}
-
+{p 8 8 2}{cmd:calc4persuasio} {it:y1} {it:y0} [{it:e1} {it:e0}]
 
 {title:Description}
 
-{p 4 4 2}
-{bf:calc4persuasio} calculates the effect of persuasion when 
-information on Pr(y=1|z) and optimally Pr(t=1|z) for each z=0,1 is available.
-The inputs to this command are {it:y1}, {it:y0}, {it:e1} and {it:e0}. They are all scalars
-and refer to the estimates of Pr({it:y}=1|{it:z}=1), Pr({it:y}=1|{it:z}=0),
-Pr({it:t}=1|{it:z}=1), and Pr({it:t}=1|{it:z}=0), where ({it:y}, {it:t}, {it:z})
-are binary outcomes, binary treatments, and binary instruments, respectively.    {break}
+{pstd}
+Reports APR and LPR bounds under the binary-outcome monotone-treatment-response
+(MTR) model in Jun and Lee (2023), with the corrections described below.
+Inputs are numeric literals or names of numeric scalars in the order
+Pr(y=1|z=1), Pr(y=1|z=0), optionally Pr(t=1|z=1), Pr(t=1|z=0).
 
-{p 4 4 2}
-The outputs of this command are the lower and upper bounds on the average persuasion rate (APR) 
-as well as the lower and upper bounds on the local persuasion rate (LPR).     {break}
+{pstd}
+Supply exactly two or four finite inputs. Require
+0 <= {it:y0} <= {it:y1} <= 1 and {it:y0} < 1. With exposures also require
+0 <= {it:e0} < {it:e1} <= 1 and {it:y1} - {it:y0} <= {it:e1} - {it:e0}.
+The valid boundaries {it:y1}=1, {it:e0}=0 and {it:e1}=1 are allowed.
+Define Delta = {it:y1} - {it:y0} and c = {it:e1} - {it:e0}.
 
+{pstd}With all four inputs:
 
-{p 4 4 2}
-There are two cases: (i) all four inputs are given and (ii) only {it:y1} and {it:y0} are given.
+{phang}APR lower endpoint: Delta/(1 - {it:y0}).
 
-{p 4 4 2}
-In case (i), {bf:calc4persuasio} provides the following bounds.
+{phang}APR upper endpoint:
+[min(1, {it:y1} + 1 - {it:e1}) - max(0, {it:y0} - {it:e0})]/
+[1 - max(0, {it:y0} - {it:e0})].
 
-{break}    - The lower bound on the APR is defined by 
+{phang}LPR lower endpoint: max(Delta/(1 - {it:y0}), Delta/c).
 
-{p 8 8 2} ({it:y1} - {it:y0})/(1 - {it:y0}).
+{phang}For Delta > 0, LPR upper endpoint: Delta/max(Delta, c - {it:y0}).
 
-{break}    - The upper bound on the APR is defined by 
+{phang}For Delta = 0, LPR endpoints are [0,0], meaning zero whenever the local
+persuasion rate is well-defined. Definedness is guaranteed when c > {it:y0};
+otherwise these summaries do not establish that its conditioning event has
+positive probability. APR retains its own interval, not necessarily zero.
 
-{p 8 8 2} {min(1, {it:y1} + 1 - {it:e1}) - max(0, {it:y0} - {it:e0})}/{1 - max(0, {it:y0} - {it:e0})}.	
-	
-{break}    - The lower bound on the LPR is defined by 
+{pstd}With only the two outcome inputs:
 
-{p 8 8 2} max{({it:y1} - {it:y0})/(1 - {it:y0}), ({it:y1} - {it:y0})/({it:e1} - {it:e0})}.
+{phang}For Delta > 0, APR and LPR both have [Delta/(1 - {it:y0}), 1].
 
-{break}    - The upper bound on the LPR is simply 1.
+{phang}For 0 < {it:y0} = {it:y1} < 1, APR has [0,1]; LPR is zero whenever well-defined.
 
-{p 4 4 2}
-In case (ii), {bf:calc4persuasio} provides the following bounds.	
-
-{break}    - The lower bound on both the APR and LPR is defined by 
-
-{p 8 8 2} ({it:y1} - {it:y0})/(1 - {it:y0}).
-		
-{break}    - The upper bound on both the APR and LPR is simply 1.		
-		
+{phang}For {it:y0} = {it:y1} = 0, APR has [0,1) and LPR is defined and zero
+under the strict positive first stage. The returned APR upper value one is the
+supremum/closure endpoint, not an attained value.
 
 {title:Remarks}
 
-{p 4 4 2}
-The purpose of {bf:calc4persuasio} is to provide bound estimates of both average and local persuasion rates
-when summary statistics on Pr(y=1|z) and/or Pr(t=1|z) for each z=0,1 are available.     {break}
+{pstd}
+The local conditioning event is guaranteed to have positive probability when
+Delta > 0; with zero effect and known exposures when c > {it:y0}; and with
+outcome-only zero probabilities under the strict first stage. Otherwise a
+zero-effect local result is conditional on well-definedness, not a claim that
+the rate is undefined.
 
+{pstd}
+Inputs are checked without clipping, projection or instrument reversal.
+Only the comparison of the outcome and exposure differences allows for rounding
+(up to 1e-10). Missing values, including extended missings, incomplete
+exposure pairs, extra arguments and invalid summaries produce error 198.
+These checks do not certify unobserved model assumptions and do not implement
+the no-MTR bounds of Theorem 3.
 
-{title:Examples }
+{pstd}
+These are summary-input calculations, not an inference procedure. A zero sample
+estimate or bootstrap draw does not justify a degenerate confidence interval in
+a data-based command.
 
-{p 4 4 2}
-We first call the dataset included in the package.
+{title:Examples}
 
-{p 4 4 2}
-		. use GKB_persuasio, clear
+{phang}A local upper endpoint below one:
 
-{p 4 4 2}
-We now compute summary statistics.
+{p 8 8 2}{cmd:. calc4persuasio .711 .660 .737 0}
 
-{p 6} . foreach var in voteddem_all readsome {  {p_end}
-{p 10}			foreach treat in 0 1 {          {p_end}
-{p 12}				sum {c 96}var{c 39} if post == {c 96}treat{c 39}     {p_end}
-{p 12}				scalar {c 96}var{c 39}_treat{c 39} = r(mean)   {p_end}
-{p 10}				} {p_end}
-{p 8}		  } {p_end}
+{phang}Guaranteed local definedness at zero effect, while APR need not be zero:
 
-{p 4 4 2}
-Then, we calculate the bound estimates on the APR and LPR.
+{p 8 8 2}{cmd:. calc4persuasio .2 .2 .8 .1}
 
-{p 4 4 2}
-		. calc4persuasio voteddem_all_1 voteddem_all_0 readsome_1 readsome_0
-		
-{p 4 4 2}
-Finally, we compare this with the following.		
+{phang}A conditional-zero local result:
 
-{p 4 4 2}
-		. calc4persuasio voteddem_all_1 voteddem_all_0
+{p 8 8 2}{cmd:. calc4persuasio .6 .6 .6 .2}
 
+{phang}Outcome-only open APR endpoint:
+
+{p 8 8 2}{cmd:. calc4persuasio 0 0}
+
+{phang}Named scalars retain the same meaning as numeric literals:
+
+{p 8 8 2}{cmd:. scalar y1 = .711}
+
+{p 8 8 2}{cmd:. scalar y0 = .660}
+
+{p 8 8 2}{cmd:. scalar e1 = .737}
+
+{p 8 8 2}{cmd:. scalar e0 = 0}
+
+{p 8 8 2}{cmd:. calc4persuasio y1 y0 e1 e0}
 
 {title:Stored results}
 
-{p 4 4 2}{bf:Scalars}
+{pstd}{bf:Scalars}
 
-{p 8 8 2} {bf:r(apr_lb)}: estimate of the lower bound on the average persuasion rate 
+{phang}{cmd:r(apr_lb)}: APR lower endpoint.
 
-{p 8 8 2} {bf:r(apr_ub)}: estimate of the upper bound on the average persuasion rate
+{phang}{cmd:r(apr_ub)}: APR upper endpoint or supremum when not attained.
 
-{p 8 8 2} {bf:r(lpr_lb)}: estimate of the lower bound on the local persuasion rate 
+{phang}{cmd:r(lpr_lb)}: LPR lower endpoint, qualified by {cmd:r(lpr_status)}.
 
-{p 8 8 2} {bf:r(lpr_ub)}: estimate of the upper bound on the local persuasion rate
+{phang}{cmd:r(lpr_ub)}: LPR upper endpoint, qualified by {cmd:r(lpr_status)}.
 
+{phang}{cmd:r(apr_ub_attained)}: 1 if the APR upper endpoint is attained;
+0 for outcome-only zero probabilities.
+
+{pstd}{bf:Macros}
+
+{phang}{cmd:r(lpr_status)}: {cmd:defined} if the model and summaries guarantee
+well-definedness; {cmd:conditional} for local zero whenever well-defined when
+summaries do not guarantee it.
 
 {title:Authors}
 
-{p 4 4 2}
-Sung Jae Jun, Penn State University, <sjun@psu.edu> 
+{pstd}Sung Jae Jun, Penn State University, <sjun@psu.edu>
 
-{p 4 4 2}
-Sokbae Lee, Columbia University, <sl3841@columbia.edu>
-
+{pstd}Sokbae Lee, Columbia University, <sl3841@columbia.edu>
 
 {title:License}
 
-{p 4 4 2}
-GPL-3
-
+{pstd}GPL-3
 
 {title:References}
 
-{p 4 4 2}
-Sung Jae Jun and Sokbae Lee (2022), 
-Identifying the Effect of Persuasion, 
-{browse "https://arxiv.org/abs/1812.02276":arXiv:1812.02276 [econ.EM]} 
-
+{pstd}Sung Jae Jun and Sokbae Lee (2023), Identifying the Effect of Persuasion,
+Journal of Political Economy 131(8), 2032-2058,
+{browse "https://doi.org/10.1086/724114":doi:10.1086/724114}.
+Corrections: {browse "https://github.com/persuasio/corrections-JunLee-JPE"}
 
 {title:Version}
 
-{p 4 4 2}
-0.2.1 20 November 2022
-
-
+{pstd}0.2.2 29 December 2026
 

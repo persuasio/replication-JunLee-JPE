@@ -1,6 +1,6 @@
 /***
 
-_version 0.2.1_ 
+_version 0.2.2_ 
 
 
 Title
@@ -32,14 +32,14 @@ Description
 |--------------|--------------------------------------------------------|
 | {cmd:apr}    | inference on APR when y,t,z are observed               |
 | {cmd:lpr}    | inference on LPR when y,t,z are observed               |
-| {cmd:yz}     | inference on APR and LPR when y,z are observed         |
+| {cmd:yz}     | inference on APR when y,z are observed                 |
 | {cmd:calc}   | bound estimates on APR and LPR with summary statistics |
 
 {p 4 4 2}{cmd:apr} and {cmd:lpr} refer to a data scenario where binary outcomes _y_, binary treatments _t_, and binary instruments _z_ are observed (with covariates _x_ if exist) for each observational unit. {cmd:apr} and {cmd:lpr} provide causal inference on the average persuasion rate (APR) and the local persuasion rate (LPR), respectively.{p_end}
 
-{p 4 4 2}{cmd:yz} is concerned with another data scenario where persuasive treatment _t_ is unobserved. In this case, bounds on the APR are the same as those on the LPR. It provides causal inference for the APR and hence, for the LPR as well.{p_end}  
+{p 4 4 2}{cmd:yz} provides inference on APR when persuasive treatment _t_ is unobserved. For outcome-only summary probabilities with positive effect, APR and LPR identified intervals coincide. At zero effect, LPR is zero whenever well-defined, but APR need not be zero; if both outcome probabilities are zero, APR has [0,1), not [0,1]. See {help calc4persuasio} for the precise summary-input cases. This data-based subcommand returns APR objects only; sample-zero estimates do not justify collapsing confidence intervals.{p_end}
 
-{p 4 4 2}{cmd:calc} is designed for the case when summary statistics on Pr(y=1|z) and/or Pr(t=1|z) for each z=0,1 are available. It provides the lower and upper bounds on the APR as well as the lower and upper bounds on the LPR.{p_end} 
+{p 4 4 2}{cmd:calc} accepts exactly two or four finite scalar inputs in order _y1_ _y0_ [_e1_ _e0_]. It provides APR and LPR endpoints, local definedness status and APR upper-endpoint attainment metadata. See {help calc4persuasio} for the MTR input restrictions, corrected local upper bound and boundary qualifications.{p_end}
 		
 Options
 -------
@@ -96,7 +96,7 @@ The second example conducts inference on LPR when y,t,z are observed.
 		
 		. persuasio lpr voteddem_all readsome post, level(80) method("normal")
 		
-The third example conducts bootstrap inference on APR and LPR when y,z are observed with a covariate, MZwave2, interacting with the instrument, post. 
+The third example conducts bootstrap inference on APR when y,z are observed with a covariate, MZwave2, interacting with the instrument, post.
 		
 		. persuasio yz voteddem_all post MZwave2, level(80) model("interaction") method("bootstrap") nboot(1000)	
 
@@ -138,14 +138,16 @@ GPL-3
 References
 ----------
 
-Sung Jae Jun and Sokbae Lee (2022), 
-Identifying the Effect of Persuasion, 
-[arXiv:1812.02276 [econ.EM]](https://arxiv.org/abs/1812.02276) 
+Sung Jae Jun and Sokbae Lee (2023),
+Identifying the Effect of Persuasion,
+Journal of Political Economy 131(8), 2032-2058,
+[doi:10.1086/724114](https://doi.org/10.1086/724114).
+Corrections: [https://github.com/persuasio/corrections-JunLee-JPE](https://github.com/persuasio/corrections-JunLee-JPE)
 
 Version
 -------
 
-0.2.1 20 November 2022
+0.2.2 29 December 2026
 
 ***/
 capture program drop persuasio

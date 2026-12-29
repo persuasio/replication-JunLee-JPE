@@ -41,10 +41,18 @@ There are two cases: (i) {it:covariates} are absent and (ii) {it:covariates} are
 {p 4 4 2}
 	The estimate and its standard error are obtained by the following procedure:
 	
-{break}    1. E[{it:A}|{it:z}=1] is estimated by regressing {it:A} on {it:z}.
-{break}    2. E[{it:B}|{it:z}=0] is estimated by regressing {it:B} on {it:z}.
+{break}    1. E[{it:A}|{it:z}=1] is estimated by the mean of {it:A} in the {it:z}=1 group.
+{break}    2. E[{it:B}|{it:z}=0] is estimated by the mean of {it:B} in the {it:z}=0 group.
 {break}    3. {cmd:theta_U} is computed using the estimates obtained above.
-{break}    4. The standard error is computed via STATA command {bf:nlcom}. 
+{p 4 8 2}4. The standard error uses the scalar delta-method sandwich variance
+of these disjoint-group means, with the unit-cluster factor {it:n}/({it:n}-1).
+
+{p 4 4 2}
+The group means equal the fitted values from the original saturated regressions.
+Both instrument groups must be present and E[{it:B}|{it:z}=0] must be below one.
+There is no denominator clipping. A zero estimated variance leaves the reported
+analytic standard error missing; normal inference at degenerate boundaries is
+not certified. The percentile-bootstrap procedure is unchanged.
 
 {break}    - With {it:x}, the upper bound ({cmd:theta_U}) on the APR is defined by 
 
@@ -180,15 +188,15 @@ GPL-3
 {title:References}
 
 {p 4 4 2}
-Sung Jae Jun and Sokbae Lee (2022), 
-Identifying the Effect of Persuasion, 
-{browse "https://arxiv.org/abs/1812.02276":arXiv:1812.02276 [econ.EM]} 
+Sung Jae Jun and Sokbae Lee (2023),
+Identifying the Effect of Persuasion,
+Journal of Political Economy 131(8), 2032-2058,
+{browse "https://doi.org/10.1086/724114":doi:10.1086/724114}.
+Corrections: {browse "https://github.com/persuasio/corrections-JunLee-JPE"}
 
 
 {title:Version}
 
 {p 4 4 2}
-0.2.1 20 November 2022
-
-
+0.2.2 29 December 2026
 

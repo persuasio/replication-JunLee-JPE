@@ -32,7 +32,14 @@ this package's command {cmd:aprlb}.
 
 _varlist_ should include _depvar_ _instrvar_ _covariates_ in order. Here, _depvar_ is binary outcomes (_y_), _instrvar_ is binary instruments (_z_), and _covariates_ (_x_) are optional. 
 
-When treatment _t_ is unobserved, the upper bound on the APR is simply 1. 
+When treatment _t_ is unobserved, one is an APR upper endpoint, except that
+with both outcome probabilities zero the exact APR set is [0,1) under the
+strict positive first stage: one is only its supremum. This data-based command
+retains its existing APR estimate and confidence-interval procedure; it does
+not infer a population boundary from a zero sample estimate or implement
+degenerate-data inference. Use {help calc4persuasio} for qualified summary-input
+results. At zero population effect, LPR is zero whenever well-defined; it is
+not generally interchangeable with APR. This command returns APR objects only.
 
 There are two cases: (i) _covariates_ are absent and (ii) _covariates_ are present.
 
@@ -173,14 +180,16 @@ GPL-3
 References
 ----------
 
-Sung Jae Jun and Sokbae Lee (2022), 
-Identifying the Effect of Persuasion, 
-[arXiv:1812.02276 [econ.EM]](https://arxiv.org/abs/1812.02276) 
+Sung Jae Jun and Sokbae Lee (2023),
+Identifying the Effect of Persuasion,
+Journal of Political Economy 131(8), 2032-2058,
+[doi:10.1086/724114](https://doi.org/10.1086/724114).
+Corrections: [https://github.com/persuasio/corrections-JunLee-JPE](https://github.com/persuasio/corrections-JunLee-JPE)
 
 Version
 -------
 
-0.2.1 20 November 2022
+0.2.2 29 December 2026
 
 ***/
 capture program drop persuasio4yz
@@ -328,7 +337,7 @@ program persuasio4yz, eclass sortpreserve byable(recall)
 	ereturn local cilevel = `alpha_level'*100
 	ereturn local inference_method "`method'"
 	
-	display "Reference: Jun and Lee (2022), arXiv:1812.02276 [econ.EM]"
+	display "Reference: Jun and Lee (2023), Journal of Political Economy"
 	
 end
 

@@ -8,8 +8,7 @@
 * SOFTWARE REQUIREMENTS
 *   Stata version 16 or newer
 *
-* TO PERFORM A CLEAN RUN, DELETE THE FOLLOWING FOLDER:
-*   $Persuasion/results
+* Use a fresh working copy for a clean run.
 *
 * ACKNOWLEDGMENT
 *	The structure of the replication files is forked from 
@@ -21,13 +20,21 @@
 * Parameters defined by user
 **********************
 
-* "Persuasion" points to the root directory, which contains the subfolders "data" and "scripts"
-global Persuasion "TO BE ADDED"
+* Optional arguments: package root and Table 2 bootstrap count.
+* From the package root: do run.do "."
+* Use an absolute root when invoking from another directory.
+args package_root bootstrap_reps
+if `"`package_root'"' == "" local package_root `"`c(pwd)'"'
+if `"`package_root'"' == "." local package_root `"`c(pwd)'"'
+global Persuasion `"`package_root'"'
 
 * Number of bootstraps for Table 2
 * The paper used nbt = 10000. Runtime is approximately 3 hours on an iMac (M1, 2021).
 * Use nbt = 10 to check whether replication code runs without an error. 
-global nbt = 10
+if "`bootstrap_reps'" == "" local bootstrap_reps 10
+assert real("`bootstrap_reps'") >= 1 & real("`bootstrap_reps'") < .
+assert floor(real("`bootstrap_reps'")) == real("`bootstrap_reps'")
+global nbt = real("`bootstrap_reps'")
 
 * set seed for replicability 
 set seed 987975	
@@ -37,6 +44,7 @@ set seed 987975
 
 * Confirm that the global for the root directory has been defined
 assert !missing("$Persuasion")
+confirm file "$Persuasion/data/ChenYang2019/ChenYang2019.dta"
 
 * Initialize log and record system parameters
 clear 
@@ -55,9 +63,13 @@ di "Processors:    `c(processors)'"
 di "OS:            `c(os)' `c(osdtl)'"
 di "Machine type:  `c(machine_type)'"
 
-* All required Stata packages are available in the /libraries folder
+* Bundled persuasio commands; external frmttable/outreg must also be available.
 adopath ++ "$Persuasion/scripts/libraries"
 mata: mata mlib index
+which persuasio
+which calc4persuasio
+which frmttable
+display "Table 2 bootstrap repetitions: $nbt"
 
 * Stata version control
 version 16

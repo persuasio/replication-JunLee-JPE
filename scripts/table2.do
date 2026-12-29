@@ -5,6 +5,14 @@
 
 	use "$Persuasion/data/ChenYang2019/ChenYang2019.dta", clear
 
+	* Identification of nine VPN+NL baseline records with missing answers coded as 1.
+	* Exclude only from the two baseline means; do not alter data or regressions.
+	tempvar cy19_reported_missing
+	gen byte `cy19_reported_missing' = treatment_vpnnl == 1 & info_foreign_website_w1_p == 1
+	quietly count if `cy19_reported_missing'
+	assert r(N) == 9
+	assert info_freq_website_for_w1_p == 1 if `cy19_reported_missing'
+
 	matrix results = J(1, 5, .)
 	qui reg active_user treatment_vpnonly treatment_nlonly treatment_vpnnl, r
 	local share_compliers = _b[treatment_vpnnl]
@@ -22,7 +30,13 @@
 		{
 				
 		qui reg `Y'_w3_p treatment_vpnonly treatment_nlonly treatment_vpnnl, r
-		qui summ `Y'_w1_p if treatment_vpnnl == 1
+		if inlist("`Y'", "info_foreign_website", "info_freq_website_for") {
+			qui summ `Y'_w1_p if treatment_vpnnl == 1 & !`cy19_reported_missing'
+			assert r(N) == 481
+		}
+		else {
+			qui summ `Y'_w1_p if treatment_vpnnl == 1
+		}
 		local persuasion_DK = _b[treatment_vpnnl]/(`share_compliers'*(1-`r(mean)'))
 				
 		persuasio apr `Y'_w3_p active_user treatment_vpnnl ///

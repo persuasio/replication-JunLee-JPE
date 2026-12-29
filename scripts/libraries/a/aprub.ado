@@ -37,10 +37,16 @@ There are two cases: (i) _covariates_ are absent and (ii) _covariates_ are prese
 	
 	The estimate and its standard error are obtained by the following procedure:
 	
-1. E[{it:A}|{it:z}=1] is estimated by regressing {it:A} on _z_.
-2. E[{it:B}|{it:z}=0] is estimated by regressing {it:B} on _z_.
+1. E[{it:A}|{it:z}=1] is estimated by the mean of {it:A} in the _z_=1 group.
+2. E[{it:B}|{it:z}=0] is estimated by the mean of {it:B} in the _z_=0 group.
 3. {cmd:theta_U} is computed using the estimates obtained above.
-4. The standard error is computed via STATA command __nlcom__. 
+4. The standard error uses the scalar delta-method sandwich variance of these disjoint-group means, with the unit-cluster factor _n_/(_n_-1).
+
+The group means equal the fitted values from the original saturated regressions.
+Both instrument groups must be present and E[{it:B}|{it:z}=0] must be below one.
+There is no denominator clipping. A zero estimated variance leaves the reported
+analytic standard error missing; normal inference at degenerate boundaries is
+not certified. The percentile-bootstrap procedure is unchanged.
 
 - With _x_, the upper bound ({cmd:theta_U}) on the APR is defined by 
 
@@ -156,14 +162,16 @@ GPL-3
 References
 ----------
 
-Sung Jae Jun and Sokbae Lee (2022), 
-Identifying the Effect of Persuasion, 
-[arXiv:1812.02276 [econ.EM]](https://arxiv.org/abs/1812.02276) 
+Sung Jae Jun and Sokbae Lee (2023),
+Identifying the Effect of Persuasion,
+Journal of Political Economy 131(8), 2032-2058,
+[doi:10.1086/724114](https://doi.org/10.1086/724114).
+Corrections: [https://github.com/persuasio/corrections-JunLee-JPE](https://github.com/persuasio/corrections-JunLee-JPE)
 
 Version
 -------
 
-0.2.1 20 November 2022
+0.2.2 29 December 2026
 
 ***/
 capture program drop aprub
@@ -221,30 +229,45 @@ program aprub, eclass sortpreserve byable(recall)
 	
 	* if there are no covariates (X) 
 	if "`X'" == "" { 
-		
-	quietly {
-		reg `a_u' `Z' if `touse'
-		local nobs = e(N)
-		est store a_u_reg
-		reg `b_l' `Z' if `touse'
-		est store b_l_reg
-		suest a_u_reg b_l_reg, vce(cluster `case_id') 
 
-		* estimate of the uppe bound for average persuation rate  
-		
-		nlcom (upper_bound: ([a_u_reg_mean]_cons + [a_u_reg_mean]`Z' - [b_l_reg_mean]_cons)/(1-[b_l_reg_mean]_cons))
-		}
-				
-    tempname b V ub se
-	
-	matrix `b' = r(b)
-	matrix `V' = r(V)	
-	
-	ereturn post `b' `V', obs(`nobs') esample(`touse')
-	ereturn display, nopv	
+        * Equivalent saturated-regression means, without redundant suest terms.
+        * Preserve the original unit-cluster finite-sample factor.
+        ereturn clear
+        tempname a1 b0 va vb b V ub se
+        quietly summarize `a_u' if `touse' & `Z' == 1
+        local n1 = r(N)
+        scalar `a1' = r(mean)
+        scalar `va' = 0
+        if `n1' > 1 scalar `va' = r(Var)*(`n1'-1)/`n1'^2
+        quietly summarize `b_l' if `touse' & `Z' == 0
+        local n0 = r(N)
+        scalar `b0' = r(mean)
+        scalar `vb' = 0
+        if `n0' > 1 scalar `vb' = r(Var)*(`n0'-1)/`n0'^2
+        if `n0' == 0 | `n1' == 0 {
+            display as error "aprub requires both instrument groups in the estimation sample"
+            exit 2000
+        }
+        if `b0' >= 1 {
+            display as error "aprub upper-bound denominator is zero in the estimation sample"
+            exit 498
+        }
+        local nobs = `n0' + `n1'
+        scalar `ub' = (`a1'-`b0')/(1-`b0')
+        matrix `b' = (`ub')
+        matrix colnames `b' = upper_bound
+        matrix `V' = (`nobs'/(`nobs'-1) * ///
+            (`va'/(1-`b0')^2 + (1-`a1')^2*`vb'/(1-`b0')^4))
+        matrix colnames `V' = upper_bound
+        matrix rownames `V' = upper_bound
+        scalar `se' = sqrt(`V'[1,1])
+        if `V'[1,1] == 0 scalar `se' = .
+        ereturn post `b' `V', obs(`nobs') esample(`touse')
+        ereturn display, nopv
 
-	scalar `ub' = r(table)[1,1]
-	scalar `se' = r(table)[2,1]
+        if missing(`se') {
+            display "Note: Estimated variance is zero; regular normal inference is not certified."
+        }
 	
 	display " "
 	display "Note: It is recommended to use {bf:persuasio} for causal inference."
@@ -340,6 +363,6 @@ program aprub, eclass sortpreserve byable(recall)
 	
 	}
 	
-	display "Reference: Jun and Lee (2022), arXiv:1812.02276 [econ.EM]"
+	display "Reference: Jun and Lee (2023), Journal of Political Economy"
 
 end
