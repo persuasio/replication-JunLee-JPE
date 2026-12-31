@@ -8,7 +8,7 @@ Title
 Syntax
 ------
 
-> {cmd:aprub} _depvar_ _treatrvar_ _instrvar_ [_covariates_] [_if_] [_in_] [, {cmd:model}(_string_) {cmd:title}(_string_)]
+> {cmd:aprub} _depvar_ _treatvar_ _instrvar_ [_covariates_] [_if_] [_in_] [, {cmd:model}(_string_) {cmd:title}(_string_)]
 
 ### Options
 
@@ -22,8 +22,8 @@ Description
 -----------
 
 __aprub__ estimates the upper bound on the average persuasion rate (APR).
-_varlist_ should include _depvar_ _treatrvar_ _instrvar_ _covariates_ in order.
-Here, _depvar_ is binary outcomes (_y_), _treatrvar_ is binary treatment (_t_), 
+_varlist_ should include _depvar_ _treatvar_ _instrvar_ _covariates_ in order.
+Here, _depvar_ is binary outcomes (_y_), _treatvar_ is binary treatment (_t_), 
 _instrvar_ is binary instruments (_z_), and _covariates_ (_x_) are optional. 
 
 There are two cases: (i) _covariates_ are absent and (ii) _covariates_ are present.
@@ -171,7 +171,7 @@ Corrections: [https://github.com/persuasio/corrections-JunLee-JPE](https://githu
 Version
 -------
 
-0.2.2 29 December 2026
+0.2.3 December 31, 2026
 
 ***/
 capture program drop aprub
@@ -220,7 +220,7 @@ program aprub, eclass sortpreserve byable(recall)
     display " "
 	
 	
-	* generate variables used in estimating persuation rates
+	* generate variables used in estimating persuasion rates
 
 	tempvar case_id a_u b_l
 	gen  `case_id' = _n            /* generate temporary Case ID */

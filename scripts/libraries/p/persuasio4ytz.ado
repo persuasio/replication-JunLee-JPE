@@ -152,7 +152,7 @@ When "interaction" is selected, full interactions between _z_ and _x_ are allowe
 
 {cmd:level}(#) sets confidence level; default is {cmd:level}(95). 
 
-{cmd:method}(_string_) refers the method for inference.
+{cmd:method}(_string_) refers to the method for inference.
 
 The default option is {cmd:method}("normal").
 By the nature of identification, one-sided confidence intervals are produced. 
@@ -238,7 +238,7 @@ Corrections: [https://github.com/persuasio/corrections-JunLee-JPE](https://githu
 Version
 -------
 
-0.2.2 29 December 2026
+0.2.3 December 31, 2026
 
 ***/
 capture program drop persuasio4ytz
@@ -312,7 +312,7 @@ program persuasio4ytz, eclass sortpreserve byable(recall)
 	    display " "
 		display as text "{hline 65}"
 		display "{bf:persuasio4ytz:} Causal inference on the Average Persuasion Rate"
-		display " when outcome, instrument and instrument are observed"
+		display " when outcome, treatment and instrument are observed"
 		display as text "{hline 65}"
 		display " "
 		if "`title'" != "" {
@@ -354,7 +354,7 @@ program persuasio4ytz, eclass sortpreserve byable(recall)
 	    display " "
 		display as text "{hline 65}"
 		display "{bf:persuasio4ytz:} Causal inference on the Average Persuasion Rate"
-		display " when outcome, instrument and instrument are observed"
+		display " when outcome, treatment and instrument are observed"
 		display " along with covariates"
 		display as text "{hline 65}"
 		display " "

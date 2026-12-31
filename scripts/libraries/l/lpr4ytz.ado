@@ -8,7 +8,7 @@ Title
 Syntax
 ------
 
-> {cmd:lpr4ytz} _depvar_ _treatrvar_ _instrvar_ [_covariates_] [_if_] [_in_] [, {cmd:model}(_string_) {cmd:title}(_string_)]
+> {cmd:lpr4ytz} _depvar_ _treatvar_ _instrvar_ [_covariates_] [_if_] [_in_] [, {cmd:model}(_string_) {cmd:title}(_string_)]
 
 ### Options
 
@@ -22,8 +22,8 @@ Description
 -----------
 
 __lpr4ytz__ estimates the local persuasion rate (LPR).
-_varlist_ should include _depvar_ _treatrvar_ _instrvar_ _covariates_ in order.
-Here, _depvar_ is binary outcomes (_y_), _treatrvar_ is binary treatments (_t_), 
+_varlist_ should include _depvar_ _treatvar_ _instrvar_ _covariates_ in order.
+Here, _depvar_ is binary outcomes (_y_), _treatvar_ is binary treatments (_t_), 
 _instrvar_ is binary instruments (_z_), and _covariates_ (_x_) are optional. 
 
 There are two cases: (i) _covariates_ are absent and (ii) _covariates_ are present.
@@ -164,7 +164,7 @@ Corrections: [https://github.com/persuasio/corrections-JunLee-JPE](https://githu
 Version
 -------
 
-0.2.2 29 December 2026
+0.2.3 December 31, 2026
 
 ***/
 capture program drop lpr4ytz
@@ -230,7 +230,7 @@ program lpr4ytz, eclass sortpreserve byable(recall)
 		est store den_reg
 		suest num_reg den_reg, vce(cluster `case_id') 
 
-		* estimate of the local persuation rate  
+		* estimate of the local persuasion rate  
 		
 		nlcom (local_persuasion_rate: ([num_reg_mean]`Z')/(-[den_reg_mean]`Z'))
 		}

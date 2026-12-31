@@ -117,11 +117,11 @@ this is accomplished by estimating Pr({it:y}=1|{it:z}=1,{it:x}) and Pr({it:y}=1|
 
 {cmd:level}(#) sets confidence level; default is {cmd:level}(95). 
 
-{cmd:method}({it:string}) refers the method for inference.
+{cmd:method}({it:string}) refers to the method for inference.
 
 {p 4 4 2}
 The default option is {cmd:method}("normal").
-By the naure of identification, one-sided confidence intervals are produced. 
+By the nature of identification, one-sided confidence intervals are produced. 
 
 {p 4 8 2}1. When {it:x} is present, it needs to be set as {cmd:method}("bootstrap"); 
 otherwise, the confidence interval will be missing.
@@ -219,6 +219,6 @@ Corrections: {browse "https://github.com/persuasio/corrections-JunLee-JPE"}
 {title:Version}
 
 {p 4 4 2}
-0.2.2 29 December 2026
+0.2.3 December 31, 2026
 
 
