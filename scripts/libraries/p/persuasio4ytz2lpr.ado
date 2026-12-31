@@ -98,7 +98,7 @@ When "interaction" is selected, full interactions between _z_ and _x_ are allowe
 
 {cmd:level}(#) sets confidence level; default is {cmd:level}(95). 
 
-{cmd:method}(_string_) refers the method for inference.
+{cmd:method}(_string_) refers to the method for inference.
 
 The default option is {cmd:method}("normal").
 Since the LPR is point-identified, usual two-sided confidence intervals are produced. 
@@ -182,7 +182,7 @@ Corrections: [https://github.com/persuasio/corrections-JunLee-JPE](https://githu
 Version
 -------
 
-0.2.2 29 December 2026
+0.2.3 December 31, 2026
 
 
 ***/
@@ -234,7 +234,7 @@ program persuasio4ytz2lpr, eclass sortpreserve byable(recall)
 	    display " "
 		display as text "{hline 65}"
 		display "{bf:persuasio4ytz2lpr:} Causal inference on the local Persuasion rate"
-		display " when outcome, instrument and instrument are observed"
+		display " when outcome, treatment and instrument are observed"
 		display as text "{hline 65}"
 		display " "
 		if "`title'" != "" {
@@ -276,7 +276,7 @@ program persuasio4ytz2lpr, eclass sortpreserve byable(recall)
 	    display " "
 		display as text "{hline 65}"
 		display "{bf:persuasio4ytz2lpr:} Causal inference on the local persuasion rate"
-		display " when outcome, instrument and instrument are observed"
+		display " when outcome, treatment and instrument are observed"
 		display as text "{hline 65}"
 		display " "
 		if "`title'" != "" {

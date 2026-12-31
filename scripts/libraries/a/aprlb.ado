@@ -157,7 +157,7 @@ Corrections: [https://github.com/persuasio/corrections-JunLee-JPE](https://githu
 Version
 -------
 
-0.2.2 29 December 2026
+0.2.3 December 31, 2026
 
 ***/
 capture program drop aprlb

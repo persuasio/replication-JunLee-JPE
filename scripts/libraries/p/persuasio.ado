@@ -1,6 +1,6 @@
 /***
 
-_version 0.2.2_ 
+_version 0.2.3_ 
 
 
 Title
@@ -52,7 +52,7 @@ When "interaction" is selected, full interactions between _z_ and _x_ are allowe
 
 {cmd:level}(#) sets confidence level; default is {cmd:level}(95). 
 
-{cmd:method}(_string_) refers the method for inference.
+{cmd:method}(_string_) refers to the method for inference.
 
 The default option is {cmd:method}("normal").
 By the nature of identification, one-sided confidence intervals are produced. 
@@ -147,7 +147,7 @@ Corrections: [https://github.com/persuasio/corrections-JunLee-JPE](https://githu
 Version
 -------
 
-0.2.2 29 December 2026
+0.2.3 December 31, 2026
 
 ***/
 capture program drop persuasio

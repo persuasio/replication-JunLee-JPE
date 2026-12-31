@@ -109,7 +109,7 @@ When "interaction" is selected, full interactions between {it:z} and {it:x} are 
 
 {cmd:level}(#) sets confidence level; default is {cmd:level}(95). 
 
-{cmd:method}({it:string}) refers the method for inference.
+{cmd:method}({it:string}) refers to the method for inference.
 
 {p 4 4 2}
 The default option is {cmd:method}("normal").
@@ -209,7 +209,7 @@ Corrections: {browse "https://github.com/persuasio/corrections-JunLee-JPE"}
 {title:Version}
 
 {p 4 4 2}
-0.2.2 29 December 2026
+0.2.3 December 31, 2026
 
 
 

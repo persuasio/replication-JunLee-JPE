@@ -3,7 +3,7 @@
 Sung Jae Jun and Sokbae Lee. 2023. "Identifying the Effect of Persuasion."
 *Journal of Political Economy* 131 (8): 2032–2058.
 
-Updated December 29, 2026.
+Updated December 31, 2026.
 
 ## Overview
 
@@ -31,7 +31,7 @@ replication-JunLee-JPE          # Replication files for Jun and Lee (2023)
     |   ├── EnikolopovPetrovaZhuravskaya2011    #   Enikolopov, Petrova, and Zhuravskaya (2011)
     |   └── GerberKarlanBergan2009              #   Gerber, Karlan, and Bergan (2009)
     ├── scripts                 #   Replication scripts
-    |   ├── libraries           #       Stata module "persuasio" (version 0.2.2)
+    |   ├── libraries           #       Stata module "persuasio" (version 0.2.3)
     |   ├── logs                #       Stata log files (created by run.do)
     |   ├── table1.do           #       Make Table 1
     |   ├── table2.do           #       Make Table 2
@@ -58,7 +58,7 @@ It is included here, so this step does not need to be repeated.
 ## Software, memory, and runtime requirements
 
 The Stata analysis requires Stata 16 or higher. The `persuasio` commands
-([version 0.2.2](https://github.com/persuasio/persuasio-stata/releases/tag/v0.2.2)) and
+([version 0.2.3](https://github.com/persuasio/persuasio-stata/releases/tag/v0.2.3)) and
 their help files are included in `scripts/libraries/` and are loaded by
 `run.do`. Table generation also requires `frmttable`, distributed with the
 external Stata module `outreg`. If it is not installed, run:

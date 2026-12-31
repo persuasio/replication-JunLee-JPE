@@ -8,7 +8,7 @@
 
 {title:Syntax}
 
-{p 8 8 2} {cmd:lpr4ytz} {it:depvar} {it:treatrvar} {it:instrvar} [{it:covariates}] [{it:if}] [{it:in}] [, {cmd:model}({it:string}) {cmd:title}({it:string})]
+{p 8 8 2} {cmd:lpr4ytz} {it:depvar} {it:treatvar} {it:instrvar} [{it:covariates}] [{it:if}] [{it:in}] [, {cmd:model}({it:string}) {cmd:title}({it:string})]
 
 {p 4 4 2}{bf:Options}
 
@@ -23,8 +23,8 @@
 
 {p 4 4 2}
 {bf:lpr4ytz} estimates the local persuasion rate (LPR).
-{it:varlist} should include {it:depvar} {it:treatrvar} {it:instrvar} {it:covariates} in order.
-Here, {it:depvar} is binary outcomes ({it:y}), {it:treatrvar} is binary treatments ({it:t}), 
+{it:varlist} should include {it:depvar} {it:treatvar} {it:instrvar} {it:covariates} in order.
+Here, {it:depvar} is binary outcomes ({it:y}), {it:treatvar} is binary treatments ({it:t}), 
 {it:instrvar} is binary instruments ({it:z}), and {it:covariates} ({it:x}) are optional. 
 
 {p 4 4 2}
@@ -189,7 +189,7 @@ Corrections: {browse "https://github.com/persuasio/corrections-JunLee-JPE"}
 {title:Version}
 
 {p 4 4 2}
-0.2.2 29 December 2026
+0.2.3 December 31, 2026
 
 
 

@@ -1,6 +1,11 @@
 # Changes to the replication package
 
-## December 29 2026 update
+## Updated December 31, 2026
+
+The bundled `persuasio` commands are now version 0.2.3, which corrects dates and
+wording only. No results change.
+
+## Updated December 29, 2026
 
 The following changes are relative to the original Harvard Dataverse V1
 deposit. All five analysis datasets remain unchanged.

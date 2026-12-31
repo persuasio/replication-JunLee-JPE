@@ -181,7 +181,7 @@ Corrections: {browse "https://github.com/persuasio/corrections-JunLee-JPE"}
 {title:Version}
 
 {p 4 4 2}
-0.2.2 29 December 2026
+0.2.3 December 31, 2026
 
 
 
